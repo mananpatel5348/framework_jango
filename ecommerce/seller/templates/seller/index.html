@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard | ShopNest</title>
+  <link rel="stylesheet" href="../../static/seller/seller.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ShopNest</strong>
+          <span>Seller Studio</span>
+        </div>
+      </div>
+
+      <span class="nav-section-label">Storefront</span>
+      <nav class="sidebar-nav" aria-label="Seller Navigation">
+        <a href="index.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+          <span class="nav-badge" id="sidebarProductCount">6</span>
+        </a>
+        <a href="add_product.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Add Product</span>
+        </a>
+        <a href="view_product.html?id=101" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>View Products</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="seller-profile">
+          <div class="seller-avatar">SN</div>
+          <div class="seller-meta">
+            <strong>Seller Store</strong>
+            <span>Verified Merchant</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="page-heading">
+            <h1>Product Dashboard</h1>
+            <p>Manage, filter, inspect, and update your entire product catalog.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="add_product.html" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Product</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <!-- KPI Summary Cards -->
+        <section class="stats-grid" aria-label="Catalog Overview">
+          <article class="stat-card">
+            <div class="stat-info">
+              <span>Total Products</span>
+              <strong id="statTotal">6</strong>
+            </div>
+            <div class="stat-icon indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <span>In Stock</span>
+              <strong id="statInStock">3</strong>
+            </div>
+            <div class="stat-icon emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <span>Low Stock Alerts</span>
+              <strong id="statLowStock">2</strong>
+            </div>
+            <div class="stat-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-info">
+              <span>Out of Stock</span>
+              <strong id="statOutOfStock">1</strong>
+            </div>
+            <div class="stat-icon rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Products Table & Filters -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <h2>All Products</h2>
+              <p>Click any product to view full details, or use Edit and Delete to manage listings.</p>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="filter-bar" role="search" aria-label="Filter products">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="searchInput" class="filter-input" placeholder="Search by product name or SKU...">
+            </div>
+
+            <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home">Home</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Sports">Sports</option>
+            </select>
+
+            <select id="statusFilter" class="filter-select" aria-label="Filter by stock status">
+              <option value="all">All Statuses</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+
+            <select id="sortFilter" class="filter-select" aria-label="Sort products">
+              <option value="newest">Sort: Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="stock-asc">Stock: Low to High</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+
+            <button type="button" id="resetFilters" class="reset-filter-btn">Reset</button>
+          </div>
+
+          <!-- Products Table -->
+          <div class="table-wrap">
+            <table class="product-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody">
+                <tr>
+                  <td>
+                    <div class="product-cell">
+                      <div class="product-thumb electronics"></div>
+                      <div class="product-meta">
+                        <a href="view_product.html?id=101"><strong>Wireless Noise-Canceling Headphones</strong></a>
+                        <span>SKU: EL-1042</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="category-chip">Electronics</span></td>
+                  <td><span class="price-tag">$249.00</span></td>
+                  <td><span class="stock-count">42</span> units</td>
+                  <td><span class="status-badge in-stock">In Stock</span></td>
+                  <td>
+                    <div class="action-group">
+                      <a href="view_product.html?id=101" class="btn btn-sm btn-view">View</a>
+                      <a href="edit_product.html?id=101" class="btn btn-sm btn-edit">Edit</a>
+                      <button type="button" class="btn btn-sm btn-delete">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>No products found</h3>
+            <p>Try adjusting your search or filter criteria, or add a new product to your store.</p>
+            <a href="add_product.html" class="btn btn-primary">Add New Product</a>
+          </div>
+
+          <div class="table-footer">
+            <span id="resultsCount">Showing 6 of 6 products</span>
+            <span>ShopNest Seller Catalog</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+      </div>
+      <h3 id="deleteModalTitle">Delete Product?</h3>
+      <p>Are you sure you want to delete <strong id="deleteProductName">this product</strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../static/seller/seller.js"></script>
+  <script>
+    (function () {
+      const app = window.SellerApp;
+      const tbody = document.getElementById('productTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+      const searchInput = document.getElementById('searchInput');
+      const categoryFilter = document.getElementById('categoryFilter');
+      const statusFilter = document.getElementById('statusFilter');
+      const sortFilter = document.getElementById('sortFilter');
+      const resetBtn = document.getElementById('resetFilters');
+
+      const deleteModal = document.getElementById('deleteModal');
+      const deleteProductName = document.getElementById('deleteProductName');
+      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      let pendingDeleteId = null;
+
+      function updateStats(products) {
+        const inStock = products.filter(p => app.computeStatus(p.stock, p.status) === 'In Stock').length;
+        const lowStock = products.filter(p => app.computeStatus(p.stock, p.status) === 'Low Stock').length;
+        const outOfStock = products.filter(p => app.computeStatus(p.stock, p.status) === 'Out of Stock').length;
+
+        document.getElementById('statTotal').textContent = products.length;
+        document.getElementById('statInStock').textContent = inStock;
+        document.getElementById('statLowStock').textContent = lowStock;
+        document.getElementById('statOutOfStock').textContent = outOfStock;
+        app.updateSidebarBadge();
+      }
+
+      function renderTable() {
+        const allProducts = app.getProducts();
+        updateStats(allProducts);
+
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = categoryFilter.value;
+        const st = statusFilter.value;
+        const sort = sortFilter.value;
+
+        let filtered = allProducts.filter(p => {
+          const matchesQuery = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.sku.toLowerCase().includes(q);
+          const matchesCat = cat === 'all' || p.category === cat;
+          const computed = app.computeStatus(p.stock, p.status);
+          const matchesStatus = st === 'all' || computed === st;
+          return matchesQuery && matchesCat && matchesStatus;
+        });
+
+        if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+        else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+        else if (sort === 'stock-asc') filtered.sort((a, b) => a.stock - b.stock);
+        else if (sort === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+        resultsCount.textContent = 'Showing ' + filtered.length + ' of ' + allProducts.length + ' products';
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        tbody.innerHTML = filtered.map(p => {
+          const computed = app.computeStatus(p.stock, p.status);
+          const thumbHtml = p.image
+            ? '<img src="' + app.escapeHtml(p.image) + '" alt="' + app.escapeHtml(p.name) + '">'
+            : app.categoryIcon(p.category);
+          const thumbClass = p.image ? 'product-thumb' : 'product-thumb ' + app.categoryClass(p.category);
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="product-cell">' +
+                  '<div class="' + thumbClass + '">' + thumbHtml + '</div>' +
+                  '<div class="product-meta">' +
+                    '<a href="view_product.html?id=' + p.id + '"><strong>' + app.escapeHtml(p.name) + '</strong></a>' +
+                    '<span>SKU: ' + app.escapeHtml(p.sku) + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td><span class="category-chip">' + app.escapeHtml(p.category) + '</span></td>' +
+              '<td><span class="price-tag">' + app.formatPrice(p.price) + '</span></td>' +
+              '<td><span class="stock-count">' + Number(p.stock) + '</span> units</td>' +
+              '<td><span class="status-badge ' + app.statusClass(computed) + '">' + app.escapeHtml(computed) + '</span></td>' +
+              '<td>' +
+                '<div class="action-group">' +
+                  '<a href="view_product.html?id=' + p.id + '" class="btn btn-sm btn-view">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+                    'View' +
+                  '</a>' +
+                  '<a href="edit_product.html?id=' + p.id + '" class="btn btn-sm btn-edit">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>' +
+                    'Edit' +
+                  '</a>' +
+                  '<button type="button" class="btn btn-sm btn-delete" data-delete-id="' + p.id + '" data-delete-name="' + app.escapeHtml(p.name) + '">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>' +
+                    'Delete' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-id]');
+        if (!btn) return;
+        pendingDeleteId = Number(btn.dataset.deleteId);
+        deleteProductName.textContent = btn.dataset.deleteName;
+        deleteModal.classList.add('open');
+      });
+
+      const closeModal = () => {
+        deleteModal.classList.remove('open');
+        pendingDeleteId = null;
+      };
+
+      cancelDeleteBtn.addEventListener('click', closeModal);
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) closeModal();
+      });
+
+      confirmDeleteBtn.addEventListener('click', () => {
+        if (pendingDeleteId === null) return;
+        const updated = app.getProducts().filter(p => Number(p.id) !== pendingDeleteId);
+        app.saveProducts(updated);
+        closeModal();
+        renderTable();
+        app.showToast('Product deleted successfully.', true);
+      });
+
+      searchInput.addEventListener('input', renderTable);
+      categoryFilter.addEventListener('change', renderTable);
+      statusFilter.addEventListener('change', renderTable);
+      sortFilter.addEventListener('change', renderTable);
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        categoryFilter.value = 'all';
+        statusFilter.value = 'all';
+        sortFilter.value = 'newest';
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

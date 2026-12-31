@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product | ShopNest Seller</title>
+  <link rel="stylesheet" href="../../static/seller/seller.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ShopNest</strong>
+          <span>Seller Studio</span>
+        </div>
+      </div>
+
+      <span class="nav-section-label">Storefront</span>
+      <nav class="sidebar-nav" aria-label="Seller Navigation">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+          <span class="nav-badge" id="sidebarProductCount">6</span>
+        </a>
+        <a href="add_product.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Add Product</span>
+        </a>
+        <a href="view_product.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>View Products</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="seller-profile">
+          <div class="seller-avatar">SN</div>
+          <div class="seller-meta">
+            <strong>Seller Store</strong>
+            <span>Verified Merchant</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="page-heading">
+            <h1>Edit Product</h1>
+            <p>Update pricing, inventory quantity, description, or product media.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <a href="index.html" class="breadcrumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to All Products
+        </a>
+
+        <form id="editProductForm" action="#" method="post" enctype="multipart/form-data">
+          <div class="form-layout">
+            <!-- Left Details Card -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <h2>Edit Product Information</h2>
+                  <p>Changes will reflect immediately across your dashboard and product detail page.</p>
+                </div>
+              </div>
+
+              <div class="form-card-body">
+                <div class="form-grid">
+                  <div class="form-group full-width">
+                    <label for="productName">Product Name <span class="required-mark">*</span></label>
+                    <input type="text" id="productName" name="name" class="form-control" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="productSku">SKU Code <span class="required-mark">*</span></label>
+                    <input type="text" id="productSku" name="sku" class="form-control" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="productCategory">Category <span class="required-mark">*</span></label>
+                    <select id="productCategory" name="category" class="form-control" required>
+                      <option value="Electronics">Electronics</option>
+                      <option value="Fashion">Fashion</option>
+                      <option value="Home">Home</option>
+                      <option value="Accessories">Accessories</option>
+                      <option value="Sports">Sports</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="productPrice">Price (USD) <span class="required-mark">*</span></label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">$</span>
+                      <input type="number" id="productPrice" name="price" class="form-control" min="0" step="0.01" required>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="productStock">Stock Quantity <span class="required-mark">*</span></label>
+                    <input type="number" id="productStock" name="stock" class="form-control" min="0" step="1" required>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="productStatus">Availability Status</label>
+                    <select id="productStatus" name="status" class="form-control">
+                      <option value="In Stock">In Stock</option>
+                      <option value="Low Stock">Low Stock</option>
+                      <option value="Out of Stock">Out of Stock</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="productDescription">Product Description <span class="required-mark">*</span></label>
+                    <textarea id="productDescription" name="description" class="form-control" required></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-delete" id="openDeleteBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  </svg>
+                  <span>Delete</span>
+                </button>
+                <div class="form-actions-right">
+                  <a href="index.html" class="btn btn-secondary">Cancel</a>
+                  <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Save Changes</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right Image Upload Card -->
+            <aside class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <h2>Product Media</h2>
+                  <p>Replace the current image or keep the existing one.</p>
+                </div>
+              </div>
+
+              <div class="form-card-body">
+                <div class="image-preview product-thumb electronics" id="imagePreview"></div>
+
+                <label class="upload-zone" for="productImage">
+                  <input type="file" id="productImage" name="image" accept="image/*">
+                  <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                  </div>
+                  <strong>Click to upload a new image</strong>
+                  <span>PNG, JPG, or WEBP (recommended 4:3 ratio)</span>
+                </label>
+              </div>
+            </aside>
+          </div>
+        </form>
+
+        <!-- Not Found State -->
+        <section class="card empty-state" id="notFoundCard" style="display: none;">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Product not found</h3>
+          <p>We couldn't find the product you're trying to edit.</p>
+          <a href="index.html" class="btn btn-primary">Return to Dashboard</a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+      </div>
+      <h3 id="deleteModalTitle">Delete Product?</h3>
+      <p>Are you sure you want to delete <strong id="deleteProductName">this product</strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../static/seller/seller.js"></script>
+  <script>
+    (function () {
+      const app = window.SellerApp;
+      const params = new URLSearchParams(window.location.search);
+      const products = app.getProducts();
+      const targetId = params.get('id');
+      const index = targetId
+        ? products.findIndex(p => String(p.id) === String(targetId))
+        : (products.length ? 0 : -1);
+
+      const form = document.getElementById('editProductForm');
+      const notFoundCard = document.getElementById('notFoundCard');
+
+      if (index === -1) {
+        form.style.display = 'none';
+        notFoundCard.style.display = 'block';
+        return;
+      }
+
+      const product = products[index];
+      const previewHelper = app.setupImagePreview('productImage', 'imagePreview', 'productCategory');
+
+      document.getElementById('productName').value = product.name;
+      document.getElementById('productSku').value = product.sku;
+      document.getElementById('productCategory').value = product.category;
+      document.getElementById('productPrice').value = product.price;
+      document.getElementById('productStock').value = product.stock;
+      document.getElementById('productStatus').value = app.computeStatus(product.stock, product.status);
+      document.getElementById('productDescription').value = product.description;
+      previewHelper.setImage(product.image, product.category);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const stock = Number(document.getElementById('productStock').value) || 0;
+        const rawStatus = document.getElementById('productStatus').value;
+
+        products[index] = {
+          ...product,
+          name: document.getElementById('productName').value.trim(),
+          sku: document.getElementById('productSku').value.trim().toUpperCase(),
+          category: document.getElementById('productCategory').value,
+          price: Number(document.getElementById('productPrice').value) || 0,
+          stock: stock,
+          status: app.computeStatus(stock, rawStatus),
+          updated: app.formatToday(),
+          description: document.getElementById('productDescription').value.trim(),
+          image: previewHelper.getImage()
+        };
+
+        app.saveProducts(products);
+        window.location.href = 'index.html?msg=' + encodeURIComponent('Product updated successfully!');
+      });
+
+      const deleteModal = document.getElementById('deleteModal');
+      document.getElementById('deleteProductName').textContent = product.name;
+
+      document.getElementById('openDeleteBtn').addEventListener('click', () => {
+        deleteModal.classList.add('open');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        deleteModal.classList.remove('open');
+      });
+
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) deleteModal.classList.remove('open');
+      });
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        const remaining = app.getProducts().filter(p => Number(p.id) !== Number(product.id));
+        app.saveProducts(remaining);
+        window.location.href = 'index.html?type=danger&msg=' + encodeURIComponent('Product deleted successfully.');
+      });
+    })();
+  </script>
+</body>
+</html>

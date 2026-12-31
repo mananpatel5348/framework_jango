@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Product | ShopNest Seller</title>
+  <link rel="stylesheet" href="../../static/seller/seller.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ShopNest</strong>
+          <span>Seller Studio</span>
+        </div>
+      </div>
+
+      <span class="nav-section-label">Storefront</span>
+      <nav class="sidebar-nav" aria-label="Seller Navigation">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+          <span class="nav-badge" id="sidebarProductCount">6</span>
+        </a>
+        <a href="add_product.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Add Product</span>
+        </a>
+        <a href="view_product.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>View Products</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="seller-profile">
+          <div class="seller-avatar">SN</div>
+          <div class="seller-meta">
+            <strong>Seller Store</strong>
+            <span>Verified Merchant</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="page-heading">
+            <h1>Product Details</h1>
+            <p>Review listing information, pricing, and inventory status.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="add_product.html" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Product</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <a href="index.html" class="breadcrumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Dashboard
+        </a>
+
+        <section class="card" id="productDetailCard">
+          <div class="form-card-body">
+            <div class="detail-layout">
+              <div class="detail-visual product-thumb electronics" id="detailVisual"></div>
+
+              <div>
+                <div class="detail-badges">
+                  <span class="category-chip" id="detailCategory">Electronics</span>
+                  <span class="status-badge in-stock" id="detailStatus">In Stock</span>
+                </div>
+
+                <h2 class="detail-title" id="detailName">Wireless Noise-Canceling Headphones</h2>
+                <p class="detail-sku" id="detailSku">SKU: EL-1042</p>
+                <div class="detail-price" id="detailPrice">$249.00</div>
+
+                <div class="detail-metrics">
+                  <div class="metric-box">
+                    <span>Available Stock</span>
+                    <strong id="detailStock">42 units</strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>Inventory Value</span>
+                    <strong id="detailValue">$10,458.00</strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>Last Updated</span>
+                    <strong id="detailUpdated">Dec 30, 2026</strong>
+                  </div>
+                </div>
+
+                <div class="detail-description">
+                  <h3>Description</h3>
+                  <p id="detailDescription">
+                    Premium over-ear Bluetooth headphones featuring active noise cancellation, 40-hour battery life, plush memory-foam ear cushions, and crystal-clear spatial audio for work and travel.
+                  </p>
+                </div>
+
+                <div class="detail-actions">
+                  <a href="edit_product.html?id=101" class="btn btn-edit" id="editProductLink">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>Edit</span>
+                  </a>
+                  <button type="button" class="btn btn-delete" id="openDeleteBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    </svg>
+                    <span>Delete</span>
+                  </button>
+                  <a href="index.html" class="btn btn-secondary">All Products</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Not Found State -->
+        <section class="card empty-state" id="notFoundCard" style="display: none;">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Product not found</h3>
+          <p>This product may have been deleted or does not exist in your catalog.</p>
+          <a href="index.html" class="btn btn-primary">Return to Dashboard</a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+      </div>
+      <h3 id="deleteModalTitle">Delete Product?</h3>
+      <p>Are you sure you want to delete <strong id="deleteProductName">this product</strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../static/seller/seller.js"></script>
+  <script>
+    (function () {
+      const app = window.SellerApp;
+      const params = new URLSearchParams(window.location.search);
+      const products = app.getProducts();
+      const targetId = params.get('id');
+
+      const product = targetId
+        ? products.find(p => String(p.id) === String(targetId))
+        : products[0];
+
+      const detailCard = document.getElementById('productDetailCard');
+      const notFoundCard = document.getElementById('notFoundCard');
+
+      if (!product) {
+        detailCard.style.display = 'none';
+        notFoundCard.style.display = 'block';
+        return;
+      }
+
+      const computed = app.computeStatus(product.stock, product.status);
+      const visual = document.getElementById('detailVisual');
+      if (product.image) {
+        visual.className = 'detail-visual';
+        visual.innerHTML = '<img src="' + app.escapeHtml(product.image) + '" alt="' + app.escapeHtml(product.name) + '">';
+      } else {
+        visual.className = 'detail-visual product-thumb ' + app.categoryClass(product.category);
+        visual.innerHTML = app.categoryIcon(product.category);
+      }
+
+      document.title = product.name + ' | ShopNest Seller';
+      document.getElementById('detailCategory').textContent = product.category;
+      const statusEl = document.getElementById('detailStatus');
+      statusEl.className = 'status-badge ' + app.statusClass(computed);
+      statusEl.textContent = computed;
+      document.getElementById('detailName').textContent = product.name;
+      document.getElementById('detailSku').textContent = 'SKU: ' + product.sku;
+      document.getElementById('detailPrice').textContent = app.formatPrice(product.price);
+      document.getElementById('detailStock').textContent = Number(product.stock) + ' units';
+      document.getElementById('detailValue').textContent = app.formatPrice(Number(product.price) * Number(product.stock));
+      document.getElementById('detailUpdated').textContent = product.updated || 'Dec 30, 2026';
+      document.getElementById('detailDescription').textContent = product.description;
+      document.getElementById('editProductLink').href = 'edit_product.html?id=' + product.id;
+
+      const deleteModal = document.getElementById('deleteModal');
+      document.getElementById('deleteProductName').textContent = product.name;
+
+      document.getElementById('openDeleteBtn').addEventListener('click', () => {
+        deleteModal.classList.add('open');
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+        deleteModal.classList.remove('open');
+      });
+
+      deleteModal.addEventListener('click', (e) => {
+        if (e.target === deleteModal) deleteModal.classList.remove('open');
+      });
+
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        const remaining = app.getProducts().filter(p => Number(p.id) !== Number(product.id));
+        app.saveProducts(remaining);
+        window.location.href = 'index.html?type=danger&msg=' + encodeURIComponent('Product deleted successfully.');
+      });
+    })();
+  </script>
+</body>
+</html>

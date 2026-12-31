@@ -1,0 +1,123 @@
+Django :- Django is a most powerfull concept of python
+
+        django is a webframework we can devlop high level application using
+        of django
+
+        django webframework written in python programming
+
+        flask is slower than django
+
+        flask is mainly use for small level application
+
+------------------------------------------------------------------------------
+django follows MVT architecture :
+
+    MVT : model view template
+
+    M : model (database)
+    V : view (bussiness logics)
+    T : template (html files)
+
+------------------------------------------------------------------------------
+
+VirtualEnv :- 
+
+    pip : python index manger
+
+            python package manager we can install any 3rd party packages 
+            using of "pip command"
+
+
+    step 1 :-
+    ------------------
+    # pip install virtualenv 
+
+    # python -m venv myenv
+
+    # cd myenv
+
+    # scripts/activate
+
+    # cd ..
+
+    # pip install django
+
+    # django-admin startproject myproject
+
+    # cd myproject
+
+------------------------------------------------------------------------------
+
+    python manage.py startapp customer
+    python manage.py startapp seller
+    python manage.py startapp account
+
+    python manage.py runserver
+
+========================================================================
+
+    REOPEN PROJECT
+
+        # cd myenv
+
+        # Scripts\activate
+
+        # cd ..
+
+        # cd myproject
+
+        # python manage.py runserver
+
+==========================================================================
+
+# python manage.py makemigrations
+
+# python manage.py migrate
+
+# python manage.py createsuperuser
+    name : admin
+    email : admin@gmail.com
+    password : 123456
+
+    # yaha pe name , email , password ye sab apne hisab se rakhna hota he or yaha pe jo details 
+        mene likhi hui he vo iss projects ki he 
+
+    Y
+
+# python manage.py runserver
+
+=====================================================
+
+setting.py
+
+    main configurations file of the PROJECT
+    which is contain all the information related to PROJECT
+
+first of all we have to add application in our installed apps 
+        mera jo bhi project name hoga uske andar pyche file hogi uske andar 
+        setting.py hoga usme installed apps hoga usme customer,seller and account
+        add karna hoga
+
+=====================================================================================
+
+project level
+urls.py
+    |
+    |
+    ------------------account
+                        |
+                        urls.py
+                            -------------------- view.py
+
+                            -------------------- view.py
+
+================================================================
+ecommerce ki url ko customer,seller and account me paste karni he 
+
+uske bad ecommerce ke url ke andar from django,urls import path,include
+
+uske baad including another vali line hogi usme se path vala copy karke
+urlpattern me paste karke account,seller and account ki add kar deni he 
+usme first me appname and include ke bad me .urls ke age bhi appname add karna he 
+
+-
