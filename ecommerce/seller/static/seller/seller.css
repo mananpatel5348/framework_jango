@@ -625,6 +625,14 @@ textarea {
   align-items: center;
 }
 
+.filter-bar-extended {
+  grid-template-columns: 1.5fr 1fr 1fr 0.75fr 0.75fr 1fr auto;
+}
+
+.filter-price-input {
+  padding: 0 12px;
+}
+
 .search-box {
   position: relative;
 }
@@ -1405,7 +1413,8 @@ textarea.form-control {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .filter-bar {
+  .filter-bar,
+  .filter-bar-extended {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1458,7 +1467,8 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
 
-  .filter-bar {
+  .filter-bar,
+  .filter-bar-extended {
     grid-template-columns: 1fr;
   }
 

@@ -1,17 +1,27 @@
 from django.shortcuts import render
+from account.models import User,Seller
 
 
-def index(request):
-    return render(request, "seller/index.html")
-
+def home(request):
+    if "email" in request.session:
+            uid = User.objects.get(email = request.session["email"])
+            if uid.role == "seller":
+                sid = Seller.objects.get(user_fk = uid)
+                context = {
+                    "uid" : uid,
+                    "sid" : sid
+                }
+                return render(request,"seller/index.html",context)
+            else:
+                 return render(request,"account/login.html")
 
 def add_product(request):
-    return render(request, "seller/add_product.html")
+    uid = User.objects.get(email = request.session["email"])
+    sid = Seller.objects.get(user_fk = uid)
 
-
-def view_product(request):
-    return render(request, "seller/view_product.html")
-
-
-def edit_product(request):
-    return render(request, "seller/edit_product.html")
+    context = {
+         "uid" : uid,
+         "sid" : sid
+    }
+    return render(request,"seller/add_product.html",context)
+    

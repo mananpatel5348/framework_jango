@@ -24,6 +24,7 @@ urlpatterns = [
     #path('about/',views.about, name='aboutus'),
     #path('ViewStudent/',views.ViewStudent,name="ViewStudent"),
     #path('addStudent/',views.addStudent,name="addStudent"),
+    path('',views.login,name = "login"),
     path('register/',views.register,name = "register"),
-    path('login/',views.login,name = "login"),
+    path('logout/',views.logout,name = "logout"),
 ]

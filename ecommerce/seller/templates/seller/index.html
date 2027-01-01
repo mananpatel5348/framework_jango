@@ -20,7 +20,7 @@
         </div>
         <div class="brand-text">
           <strong>ShopNest</strong>
-          <span>Seller Studio</span>
+          <span>{{uid.username}}</span>
         </div>
       </div>
 
@@ -36,7 +36,13 @@
           <span>Dashboard</span>
           <span class="nav-badge" id="sidebarProductCount">6</span>
         </a>
-        <a href="add_product.html" class="nav-link">
+        <a href="filter_products.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filter Products</span>
+        </a>
+        <a href="{% url 'seller:add-product' %}" class="nav-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="16"></line>
@@ -51,6 +57,10 @@
           </svg>
           <span>View Products</span>
         </a>
+        <a href="{% url 'account:logout'%}" class="nav-link">
+          
+          <span>Logout</span>
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -64,7 +74,7 @@
       </div>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
+    {% block content%}
     <!-- Main Area -->
     <div class="main-content">
       <header class="topbar">
@@ -257,6 +267,7 @@
         </section>
       </main>
     </div>
+    {% endblock %}
   </div>
 
   <!-- Delete Confirmation Modal -->

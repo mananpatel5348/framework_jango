@@ -1,71 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Product | ShopNest Seller</title>
-  <link rel="stylesheet" href="../../static/seller/seller.css">
-</head>
-<body>
-  <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <strong>ShopNest</strong>
-          <span>Seller Studio</span>
-        </div>
-      </div>
-
-      <span class="nav-section-label">Storefront</span>
-      <nav class="sidebar-nav" aria-label="Seller Navigation">
-        <a href="index.html" class="nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-          <span>Dashboard</span>
-          <span class="nav-badge" id="sidebarProductCount">6</span>
-        </a>
-        <a href="add_product.html" class="nav-link active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="16"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-          </svg>
-          <span>Add Product</span>
-        </a>
-        <a href="view_product.html?id=101" class="nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span>View Products</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="seller-profile">
-          <div class="seller-avatar">SN</div>
-          <div class="seller-meta">
-            <strong>Seller Store</strong>
-            <span>Verified Merchant</span>
-          </div>
-        </div>
-      </div>
-    </aside>
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
+    {% extends 'seller/index.html' %}
     <!-- Main Area -->
+    {% block content%}
     <div class="main-content">
       <header class="topbar">
         <div class="topbar-left">
@@ -217,45 +152,5 @@
         </form>
       </main>
     </div>
-  </div>
-
-  <script src="../../static/seller/seller.js"></script>
-  <script>
-    (function () {
-      const app = window.SellerApp;
-      const previewHelper = app.setupImagePreview('productImage', 'imagePreview', 'productCategory');
-      const form = document.getElementById('addProductForm');
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const products = app.getProducts();
-        const nextId = products.length ? Math.max(...products.map(p => Number(p.id))) + 1 : 101;
-        const stock = Number(document.getElementById('productStock').value) || 0;
-        const rawStatus = document.getElementById('productStatus').value;
-
-        const newProduct = {
-          id: nextId,
-          name: document.getElementById('productName').value.trim(),
-          sku: document.getElementById('productSku').value.trim().toUpperCase(),
-          category: document.getElementById('productCategory').value,
-          price: Number(document.getElementById('productPrice').value) || 0,
-          stock: stock,
-          status: app.computeStatus(stock, rawStatus),
-          updated: app.formatToday(),
-          description: document.getElementById('productDescription').value.trim(),
-          image: previewHelper.getImage()
-        };
-
-        products.unshift(newProduct);
-        app.saveProducts(products);
-        window.location.href = 'index.html?msg=' + encodeURIComponent('Product added successfully!');
-      });
-
-      form.addEventListener('reset', () => {
-        setTimeout(() => previewHelper.setImage('', 'Electronics'), 0);
-      });
-    })();
-  </script>
-</body>
-</html>
+    {% endblock%}
+  

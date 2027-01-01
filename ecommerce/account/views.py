@@ -28,4 +28,39 @@ def register(request):
 
 
 def login(request):
-    return render(request,"account/login.html")
+    if "email" in request.session:
+        uid = User.objects.get(email = request.session["email"])
+        if uid.role == "seller":
+            sid = Seller.objects.get(user_fk = uid)
+            context = {
+                "uid" : uid,
+                "sid" : sid
+            }
+            return render(request,"seller/index.html",context)
+    else:
+        if request.POST:
+            email = request.POST["email"]
+            password = request.POST["password"]
+
+            uid = User.objects.get(email = email)
+            if uid:
+                if uid.role == "seller":
+                    sid = Seller.objects.get(user_fk = uid)
+
+                    # store in session 
+                    request.session["email"] = uid.email
+
+                    context = {
+                        "sid" : sid,
+                        "uid" : uid
+                    }
+                    return render(request,"seller/index.html",context)
+
+        return render(request,"account/login.html")
+
+def logout(request):
+    if "email" in request.session:
+        del request.session["email"]
+        return render(request,"account/login.html")
+    else:
+        return render(request,"account/login.html")
